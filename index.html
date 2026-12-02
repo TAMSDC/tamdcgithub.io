@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tooth Avenue | Multi-Speciality Dental Clinic - Varanasi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #4c1d95;      /* Deep Royal Purple from Tooth Avenue Logo */
+      --primary-light: #7c3aed;
+      --accent: #0284c7;       /* Medical Cyan/Blue */
+      --bg-soft: #f8fafc;
+      --text-dark: #0f172a;
+      --text-muted: #475569;
+      --white: #ffffff;
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
+      background-color: var(--bg-soft);
+      color: var(--text-dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Glassmorphic Sticky Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(76, 29, 149, 0.1);
+      padding: 14px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: white;
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      font-weight: 800;
+      box-shadow: 0 6px 16px rgba(76, 29, 149, 0.25);
+    }
+
+    .brand-text h1 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.1;
+    }
+
+    .brand-text span {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--primary-light);
+    }
+
+    .lang-btn {
+      background: #ede9fe;
+      color: var(--primary);
+      border: 1px solid #c4b5fd;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+
+    .lang-btn:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 60px 5% 80px;
+      background: radial-gradient(circle at top right, #e0f2fe 0%, #ede9fe 45%, #f8fafc 100%);
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: white;
+      color: var(--primary);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+      margin-bottom: 18px;
+    }
+
+    .hero h2 {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--text-dark);
+      margin-bottom: 16px;
+    }
+
+    .hero h2 span {
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 560px;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: white;
+      padding: 14px 28px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(76, 29, 149, 0.28);
+      transition: transform 0.2s;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: white;
+      color: var(--primary);
+      border: 2px solid #ddd6fe;
+      padding: 12px 24px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    /* Doctor Profile Card */
+    .doctor-card {
+      background: white;
+      border-radius: 26px;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+      border: 1px solid rgba(76, 29, 149, 0.08);
+      text-align: center;
+      position: relative;
+    }
+
+    .doctor-photo-placeholder {
+      width: 100%;
+      height: 280px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #311068, #0369a1);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+
+    .doctor-photo-placeholder img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 14px;
+    }
+
+    .doctor-card h3 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .doctor-card .qual {
+      font-weight: 600;
+      color: var(--accent);
+      font-size: 0.92rem;
+      margin-bottom: 10px;
+    }
+
+    .timings-pill {
+      background: #f1f5f9;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+
+    /* Section Generic */
+    section {
+      padding: 70px 5%;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto 45px;
+    }
+
+    .section-head h2 {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+    }
+
+    /* Services Bento Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 22px;
+    }
+
+    .service-card {
+      background: white;
+      padding: 26px;
+      border-radius: var(--radius);
+      border: 1px solid #e2e8f0;
+      transition: all 0.25s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--primary-light);
+      box-shadow: 0 16px 32px rgba(76, 29, 149, 0.08);
+    }
+
+    .service-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: #ede9fe;
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      font-size: 1.4rem;
+      margin-bottom: 16px;
+    }
+
+    .service-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+      color: var(--text-dark);
+    }
+
+    .service-card p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    /* Interactive Smile Comparison Slider */
+    .comparison-wrapper {
+      background: white;
+      border-radius: 24px;
+      padding: 36px;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.05);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .slider-box {
+      position: relative;
+      width: 100%;
+      height: 260px;
+      border-radius: 18px;
+      overflow: hidden;
+      user-select: none;
+      border: 2px solid #e2e8f0;
+    }
+
+    .smile-after, .smile-before {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .smile-after {
+      background: linear-gradient(135deg, #e0f2fe, #ffffff);
+      color: #0369a1;
+    }
+
+    .smile-before {
+      background: linear-gradient(135deg, #fef3c7, #fde68a);
+      color: #92400e;
+      width: 50%;
+      overflow: hidden;
+      border-right: 3px solid var(--primary);
+    }
+
+    .slider-range {
+      width: 100%;
+      margin-top: 14px;
+      accent-color: var(--primary);
+      cursor: ew-resize;
+    }
+
+    /* Appointment & Location Section */
+    .booking-section {
+      background: linear-gradient(135deg, #2e1065, #1e1b4b);
+      color: white;
+      border-radius: 28px;
+      padding: 45px 6%;
+      margin: 0 5% 70px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .booking-info h2 {
+      font-size: 2rem;
+      margin-bottom: 14px;
+    }
+
+    .info-item {
+      margin-top: 16px;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 14px 18px;
+      border-radius: 14px;
+      font-size: 0.95rem;
+    }
+
+    .booking-form {
+      background: white;
+      color: var(--text-dark);
+      padding: 28px;
+      border-radius: 20px;
+    }
+
+    .booking-form h3 {
+      color: var(--primary);
+      margin-bottom: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    .whatsapp-submit {
+      width: 100%;
+      background: #16a34a;
+      color: white;
+      border: none;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+
+    .whatsapp-submit:hover {
+      background: #15803d;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 5%;
+      background: #0f172a;
+      color: #94a3b8;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 860px) {
+      .hero, .comparison-wrapper, .booking-section {
+        grid-template-columns: 1fr;
+      }
+      nav a {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="brand">
+      <div class="brand-icon">🦷</div>
+      <div class="brand-text">
+        <h1>TOOTH AVENUE</h1>
+        <span data-en="Multi-Speciality Dental Clinic" data-hi="मल्टी-स्पेशलिटी डेंटल क्लिनिक">Multi-Speciality Dental Clinic</span>
+      </div>
+    </div>
+
+    <nav>
+      <a href="#services" data-en="Treatments" data-hi="इलाज">Treatments</a>
+      <a href="#care" data-en="Scaling & RCT" data-hi="स्केलिंग और RCT">Scaling & RCT</a>
+      <a href="#appointment" data-en="Contact" data-hi="संपर्क करें">Contact</a>
+      <button class="lang-btn" id="langToggle" onclick="toggleLanguage()">हिंदी में देखें</button>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div>
+      <div class="badge" data-en="✨ Your Bright Smile, Our Utmost Priority" data-hi="✨ आपकी चमकती मुस्कान, हमारी सर्वोच्च प्राथमिकता">
+        ✨ Your Bright Smile, Our Utmost Priority
+      </div>
+      <h2 data-en="Modern & Painless Dental Care in <span>Varanasi</span>" data-hi="<span>वाराणसी</span> में आधुनिक और दर्द-रहित दंत चिकित्सा">
+        Modern & Painless Dental Care in <span>Varanasi</span>
+      </h2>
+      <p data-en="From painless Root Canal Treatments to ultrasonic Scaling & Polishing and Dental Implants — get complete family dental care with advanced technology."
+         data-hi="दर्द-रहित रूट कैनाल उपचार (RCT) से लेकर अल्ट्रासोनिक स्केलिंग, पॉलिशिंग और डेंटल इम्प्लांट तक — आधुनिक तकनीक के साथ संपूर्ण परिवार की दंत देखभाल।">
+        From painless Root Canal Treatments to ultrasonic Scaling & Polishing and Dental Implants — get complete family dental care with advanced technology.
+      </p>
+      <div class="hero-actions">
+        <a href="#appointment" class="btn-primary" data-en="Book Appointment" data-hi="अपॉइंटमेंट बुक करें">Book Appointment</a>
+        <a href="tel:7007296045" class="btn-outline">📞 7007296045</a>
+      </div>
+    </div>
+
+    <div class="doctor-card">
+      <div class="doctor-photo-placeholder">
+        <!-- अपनी फोटो फाइल अपलोड करने के बाद नीचे src="doctor.jpg" कर दें -->
+        <div style="font-size: 3.2rem; margin-bottom: 8px;">👨‍⚕️</div>
+        <strong style="font-size: 1.1rem;">Tooth Avenue Clinic</strong>
+        <small style="opacity: 0.85;">Kamachha, Varanasi</small>
+      </div>
+      <h3>Dr. Prakhar Tiwari</h3>
+      <div class="qual">BDS (Lucknow) • Dental Surgeon</div>
+      <div class="timings-pill" data-en="🕒 OPD: 4:00 PM – 8:00 PM (Mon–Sat) | Sun: Emergency Only"
+           data-hi="🕒 समय: शाम 4:00 – रात 8:00 (सोम–शनि) | रविवार: केवल इमरजेंसी">
+        🕒 OPD: 4:00 PM – 8:00 PM (Mon–Sat) | Sun: Emergency Only
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services">
+    <div class="section-head">
+      <h2 data-en="Our Dental Care Services" data-hi="हमारी प्रमुख दंत सेवाएँ">Our Dental Care Services</h2>
+      <p data-en="Comprehensive treatments designed to save your natural teeth and restore confidence."
+         data-hi="आपके प्राकृतिक दाँतों को बचाने और आत्मविश्वास लौटाने के लिए विशेष उपचार।">
+        Comprehensive treatments designed to save your natural teeth and restore confidence.
+      </p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">🦷</div>
+        <h3 data-en="Root Canal Treatment (RCT)" data-hi="रूट कैनाल उपचार (RCT)">Root Canal Treatment (RCT)</h3>
+        <p data-en="Save your infected natural tooth without pain. Complete cleaning, canal sealing, and durable crown placement."
+           data-hi="बिना दर्द के अपने प्राकृतिक दाँत को बचाएं। संक्रमित नसों की सफाई और मजबूत कैप (Crown) की सुविधा।">
+          Save your infected natural tooth without pain. Complete cleaning, canal sealing, and durable crown placement.
+        </p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">✨</div>
+        <h3 data-en="Dental Scaling & Polishing" data-hi="डेंटल स्केलिंग और पॉलिशिंग">Dental Scaling & Polishing</h3>
+        <p data-en="Professional removal of plaque, tartar, and yellow stains. Prevents bleeding gums and bad breath."
+           data-hi="दाँतों पर जमे पीलेपन, प्लाक और टार्टर की पेशेवर सफाई। मसूड़ों से खून आना और मुँह की दुर्गंध दूर करे।">
+          Professional removal of plaque, tartar, and yellow stains. Prevents bleeding gums and bad breath.
+        </p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">🔩</div>
+        <h3 data-en="Dental Implants & Crowns" data-hi="डेंटल इम्प्लांट और क्राउन">Dental Implants & Crowns</h3>
+        <p data-en="Permanent, natural-looking replacement for missing teeth using high-grade biocompatible implants."
+           data-hi="टूटे या निकले हुए दाँतों की जगह बिल्कुल असली जैसे दिखने वाले स्थायी इम्प्लांट और ब्रिज।">
+          Permanent, natural-looking replacement for missing teeth using high-grade biocompatible implants.
+        </p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">😁</div>
+        <h3 data-en="Cosmetic & General Dentistry" data-hi="कॉस्मेटिक और सामान्य दंत चिकित्सा">Cosmetic & General Dentistry</h3>
+        <p data-en="Smile designing, tooth-colored fillings, laser gum therapy, and gentle tooth extractions."
+           data-hi="स्माइल डिजाइनिंग, दाँतों के रंग की फिलिंग, लेजर गम थेरेपी और सुरक्षित दाँत निकालना।">
+          Smile designing, tooth-colored fillings, laser gum therapy, and gentle tooth extractions.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Smile Slider -->
+  <section id="care">
+    <div class="comparison-wrapper">
+      <div>
+        <h2 style="color: var(--primary); margin-bottom: 12px;" data-en="Why Scaling Every 6 Months Matters?" data-hi="हर 6 महीने में स्केलिंग क्यों ज़रूरी है?">
+          Why Scaling Every 6 Months Matters?
+        </h2>
+        <p style="color: var(--text-muted); margin-bottom: 16px;" data-en="Slide the bar to see how professional scaling & polishing transforms stained teeth into a bright, healthy smile."
+           data-hi="नीचे दिए गए स्लाइडर को खिसकाकर देखें कि प्रोफेशनल स्केलिंग और पॉलिशिंग कैसे पीले दाँतों को साफ और चमकदार बनाती है।">
+          Slide the bar to see how professional scaling & polishing transforms stained teeth into a bright, healthy smile.
+        </p>
+        <ul style="list-style: none; display: grid; gap: 10px; font-weight: 600;">
+          <li data-en="✅ Removes stubborn plaque & calculus" data-hi="✅ जिद्दी प्लाक और टार्टर को हटाता है">✅ Removes stubborn plaque & calculus</li>
+          <li data-en="✅ Stops gum bleeding & swelling" data-hi="✅ मसूड़ों की सूजन और खून रोकता है">✅ Stops gum bleeding & swelling</li>
+          <li data-en="✅ Fresh breath & brighter teeth" data-hi="✅ ताज़ी सांस और चमकदार मुस्कान">✅ Fresh breath & brighter teeth</li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="slider-box">
+          <div class="smile-after">
+            <span style="font-size: 2.5rem;">😁✨</span>
+            <strong>AFTER SCALING & POLISHING</strong>
+            <small>Clean, Smooth & Bright Teeth</small>
+          </div>
+          <div class="smile-before" id="beforeLayer">
+            <span style="font-size: 2.5rem;">😬</span>
+            <strong>BEFORE</strong>
+            <small>Plaque, Tartar & Stains</small>
+          </div>
+        </div>
+        <input type="range" min="10" max="90" value="50" class="slider-range" oninput="updateSlider(this.value)" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Appointment & Location -->
+  <div class="booking-section" id="appointment">
+    <div class="booking-info">
+      <h2 data-en="Book Your Dental Visit Today" data-hi="आज ही अपने दाँतों की जाँच कराएँ">Book Your Dental Visit Today</h2>
+      <p style="opacity: 0.9;" data-en="Direct appointment booking via WhatsApp — no waiting in long queues."
+         data-hi="बिना लंबी लाइन में लगे सीधे WhatsApp के माध्यम से अपना अपॉइंटमेंट बुक करें।">
+        Direct appointment booking via WhatsApp — no waiting in long queues.
+      </p>
+
+      <div class="info-item">
+        <strong>📍 Clinic Address:</strong><br/>
+        Shree Niwas Tower (Near Zeet Medicals), Kamachha, Varanasi, Uttar Pradesh
+      </div>
+
+      <div class="info-item">
+        <strong>🕒 OPD Timings:</strong><br/>
+        4:00 PM – 8:00 PM (Every Day) | Sunday: Closed (Emergency Only)
+      </div>
+
+      <div class="info-item">
+        <strong>📞 Call / WhatsApp:</strong> +91 7007296045
+      </div>
+    </div>
+
+    <div class="booking-form">
+      <h3 data-en="Instant WhatsApp Appointment" data-hi="तुरंत WhatsApp अपॉइंटमेंट">Instant WhatsApp Appointment</h3>
+      <form onsubmit="sendToWhatsApp(event)">
+        <div class="form-group">
+          <label data-en="Patient Name" data-hi="मरीज़ का नाम">Patient Name</label>
+          <input type="text" id="pName" required placeholder="Enter your name" />
+        </div>
+        <div class="form-group">
+          <label data-en="Treatment Needed" data-hi="किस समस्या के लिए आना है?">Treatment Needed</label>
+          <select id="pService">
+            <option value="General Dental Checkup">General Dental Checkup / दाँतों की जाँच</option>
+            <option value="Scaling & Polishing">Dental Scaling & Polishing / दाँतों की सफाई</option>
+            <option value="Root Canal Treatment (RCT)">Root Canal Treatment (RCT)</option>
+            <option value="Tooth Pain / Extraction">Tooth Pain / दाँत दर्द</option>
+            <option value="Dental Implants / Crown">Dental Implants / Crown</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label data-en="Preferred Date" data-hi="तारीख चुनें">Preferred Date</label>
+          <input type="date" id="pDate" required />
+        </div>
+        <button type="submit" class="whatsapp-submit" data-en="📲 Book via WhatsApp" data-hi="📲 WhatsApp पर बुक करें">
+          📲 Book via WhatsApp
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2026 Tooth Avenue Multi-Speciality Dental Clinic • Dr. Prakhar Tiwari (BDS, Lucknow) • Kamachha, Varanasi</p>
+  </footer>
+
+  <script>
+    let currentLang = 'en';
+
+    function toggleLanguage() {
+      currentLang = currentLang === 'en' ? 'hi' : 'en';
+      document.getElementById('langToggle').innerText = currentLang === 'en' ? 'हिंदी में देखें' : 'Switch to English';
+
+      document.querySelectorAll('[data-en]').forEach(el => {
+        el.innerHTML = el.getAttribute(`data-${currentLang}`);
+      });
+    }
+
+    function updateSlider(val) {
+      document.getElementById('beforeLayer').style.width = val + '%';
+    }
+
+    function sendToWhatsApp(e) {
+      e.preventDefault();
+      const name = document.getElementById('pName').value;
+      const service = document.getElementById('pService').value;
+      const date = document.getElementById('pDate').value;
+
+      const msg = `Hello Dr. Prakhar Tiwari (Tooth Avenue),%0A%0AI would like to book an appointment:%0A*Name:* ${name}%0A*Treatment:* ${service}%0A*Preferred Date:* ${date}%0A*Time Slot:* 4:00 PM - 8:00 PM`;
+      window.open(`https://wa.me/917007296045?text=${msg}`, '_blank');
+    }
+  </script>
+</body>
+</html>
